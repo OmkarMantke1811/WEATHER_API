@@ -38,7 +38,7 @@ export async function getCitiesAnalytics(req, res) {
 export async function getSingleCity  (req, res)  {
     try {
         const city=req.params.name;
-        const currentData=fetchCurrentWeather(city);
+        const currentData=await fetchCurrentWeather(city);
         const forecast=await fetchForeCast(city);
 
 
@@ -52,7 +52,7 @@ export async function getSingleCity  (req, res)  {
         })
         
     } catch (error) {
-        console.error(err);
+        console.log(error.message);
         res.status(500).json({ message: "Error Fetching data" })
     }
 }
